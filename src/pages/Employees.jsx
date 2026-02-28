@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import EmptyState from "../components/EmptyState";
 import * as yup from 'yup';
 import api from '../services/api';
 import { User, Mail, Briefcase, Pencil, Trash2, Plus, Search, X } from "lucide-react";
@@ -76,8 +77,15 @@ function Employees() {
     }
   };
 
-  if (loading) return <div className="text-center py-8">Loading...</div>;
-  if (error) return <div className="text-center py-8 text-red-500">{error}</div>;
+  if (loading) {
+    return (
+      <EmptyState
+        title="Loading Employees"
+        message="Fetching employee records..."
+        icon="users"
+      />
+    );
+  }
   const filteredEmployees = employees.filter(emp =>
   emp.full_name.toLowerCase().includes(search.toLowerCase()) ||
   emp.employee_id.toLowerCase().includes(search.toLowerCase()) ||

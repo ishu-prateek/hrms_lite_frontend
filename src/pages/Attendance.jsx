@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import EmptyState from "../components/EmptyState";
 import * as yup from 'yup';
 import api from '../services/api';
 import { Calendar, User, CheckCircle2, XCircle, Filter } from "lucide-react";
@@ -88,7 +89,30 @@ function Attendance() {
       : true
   );
   if (loading) return <div className="text-center py-8">Loading...</div>;
-  if (error) return <div className="text-center py-8 text-red-500">{error}</div>;
+//   if (error) {
+//   return (
+//     <EmptyState
+//       icon="default"
+//       title="Something went wrong"
+//       message={error}
+//       action={
+//         <button
+//           onClick={() => {
+//             setError(null);
+//             setLoading(true);
+//             fetchAttendance();
+//             fetchEmployees();
+//           }}
+//           className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+//         >
+//           Retry
+//         </button>
+//       }
+//     />
+//   );
+// }
+
+  // if (error) return <div className="text-center py-8 text-red-500">{error}</div>;
   return (
   <div className="p-8 bg-gradient-to-br from-slate-100 to-slate-200 min-h-screen">
 
@@ -259,31 +283,36 @@ function Attendance() {
     {/* Attendance Table */}
     <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
       <div className="max-h-[60vh] overflow-y-auto overflow-x-auto">
-
-
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 uppercase text-xs text-gray-600">
-            <tr>
-              <th className="px-6 py-4 text-left">Employee</th>
-              <th className="px-6 py-4 text-left">Date</th>
-              <th className="px-6 py-4 text-left">Status</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {filteredAttendance.length === 0 ? (
+        {filteredAttendance.length === 0 ? (
+          <EmptyState
+            icon="search"
+            title="No Attendance Records"
+            message="Try adjusting filters or mark new attendance."
+            action={
+              <button
+                onClick={() => setShowMarkForm(true)}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+              >
+                Mark Attendance
+              </button>
+            }
+          />
+        ) : (
+          <table className="w-full text-sm">
+            <thead className="bg-gray-50 uppercase text-xs text-gray-600 sticky top-0 z-10">
               <tr>
-                <td colSpan="3" className="text-center py-12 text-gray-400">
-                  No attendance records found
-                </td>
+                <th className="px-6 py-4 text-left">Employee</th>
+                <th className="px-6 py-4 text-left">Date</th>
+                <th className="px-6 py-4 text-left">Status</th>
               </tr>
-            ) : (
-              filteredAttendance.map(att => {
+            </thead>
+
+            <tbody>
+              {filteredAttendance.map(att => {
                 const employee = employees.find(e => e.id === att.employee_id);
 
                 return (
                   <tr key={att.id} className="hover:bg-blue-50 transition">
-
                     <td className="px-6 py-4 font-medium">
                       {employee ? employee.full_name : 'Unknown'}
                     </td>
@@ -303,14 +332,12 @@ function Attendance() {
                         {att.status}
                       </span>
                     </td>
-
                   </tr>
                 );
-              })
-            )}
-          </tbody>
-
-        </table>
+              })}
+            </tbody>
+          </table>
+        )}
       </div>
     </div>
 

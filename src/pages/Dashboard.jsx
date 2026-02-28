@@ -7,7 +7,13 @@ import Card from "../components/Card";
 import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
-  const [stats, setStats] = useState(null);
+  // const [stats, setStats] = useState(null);
+  const [stats, setStats] = useState({
+    total_employees: 0,
+    total_attendance_records: 0,
+    total_present: 0,
+    total_absent: 0
+  });
   const [summary, setSummary] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
@@ -33,6 +39,16 @@ function Dashboard() {
 
 
 if (loading) return <LoadingSpinner message="Loading dashboard..." />;
+if (!stats) return <EmptyState
+  icon="users"
+  title="No Employees Found"
+  message="Start by adding your first employee."
+  action={
+    <button className="px-4 py-2 bg-blue-600 text-white rounded-lg">
+      Add Employee
+    </button>
+  }
+/>
 
 return (
   <div className="space-y-8">
