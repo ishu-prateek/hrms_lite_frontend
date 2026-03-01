@@ -32,7 +32,7 @@ function Employees() {
 
   const fetchEmployees = async () => {
     try {
-      const response = await api.get('/employees');
+      const response = await api.get('/employees/');
       setEmployees(response.data);
       setLoading(false);
     } catch (err) {
@@ -47,7 +47,7 @@ function Employees() {
         await api.put(`/employees/${editingId}`, data);
         setEditingId(null);
       } else {
-        await api.post('/employees', data);
+        await api.post('/employees/', data);
       }
       reset();
       fetchEmployees();

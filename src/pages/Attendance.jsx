@@ -54,7 +54,7 @@ function Attendance() {
 
   const fetchEmployees = async () => {
     try {
-      const response = await api.get('/employees');
+      const response = await api.get('/employees/');
       setEmployees(response.data);
     } catch (err) {
       console.error('Failed to fetch employees');
