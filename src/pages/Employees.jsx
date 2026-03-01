@@ -40,25 +40,48 @@ function Employees() {
       setLoading(false);
     }
   };
+const onSubmit = async (data) => {
+  try {
+    setError(null);
 
-  const onSubmit = async (data) => {
-    try {
-      if (editingId) {
-        await api.put(`/employees/${editingId}`, data);
-        setEditingId(null);
-      } else {
-        await api.post('/employees/', data);
+    if (editingId) {
+      await api.put(`/employees/${editingId}`, data);
+      setEditingId(null);
+    } else {
+      await api.post("/employees/", data);
+    }
+
+    reset();
+    setShowForm(false);
+    fetchEmployees();
+
+  } catch (err) {
+
+    // 🔥 Handle 400 specifically
+    if (err.response?.status === 400) {
+
+      const detail = err.response.data?.detail;
+
+      // Case 1: String message (your duplicate case)
+      if (typeof detail === "string") {
+        setError(detail);
       }
-      reset();
-      fetchEmployees();
-    } catch (err) {
-        if (err.response && err.response.data && err.response.data.detail) {
-          setError(err.response.data.detail);
-        } else {
-          setError('Failed to save employee');
-        }
+
+      // Case 2: FastAPI validation list
+      else if (Array.isArray(detail)) {
+        setError(detail[0]?.msg || "Validation error");
       }
-  };
+
+      // Fallback
+      else {
+        setError("Bad request");
+      }
+
+    } else {
+      setError("Something went wrong. Please try again.");
+    }
+  }
+};
 
   const handleEdit = (employee) => {
     setEditingId(employee.id);
@@ -106,7 +129,17 @@ return (
           Manage your workforce efficiently
         </p>
       </div>
-
+        {error && (
+          <div className="mb-6 p-4 bg-red-100 border border-red-300 text-red-700 rounded-xl flex justify-between items-center animate-fade-in">
+            <span>{error}</span>
+            <button
+              onClick={() => setError(null)}
+              className="font-bold hover:text-red-900"
+            >
+              ✕
+            </button>
+          </div>
+        )}
       <div className="flex gap-3 items-center">
         {/* Search */}
         <div className="relative">

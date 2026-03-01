@@ -43,7 +43,7 @@ function Attendance() {
       if (startDate) params.start_date = startDate;
       if (endDate) params.end_date = endDate;
       
-      const response = await api.get('/attendance', { params });
+      const response = await api.get('/attendance/', { params });
       setAttendance(response.data);
       setLoading(false);
     } catch (err) {
@@ -65,7 +65,7 @@ function Attendance() {
   const onSubmit = async (data) => {
   try {
     setSubmitting(true);
-    await api.post('/attendance', data);
+    await api.post('/attendance/', data);
     reset();
     fetchAttendance();
     setToast("Attendance marked successfully ✅");
@@ -89,30 +89,6 @@ function Attendance() {
       : true
   );
   if (loading) return <div className="text-center py-8">Loading...</div>;
-//   if (error) {
-//   return (
-//     <EmptyState
-//       icon="default"
-//       title="Something went wrong"
-//       message={error}
-//       action={
-//         <button
-//           onClick={() => {
-//             setError(null);
-//             setLoading(true);
-//             fetchAttendance();
-//             fetchEmployees();
-//           }}
-//           className="px-4 py-2 bg-blue-600 text-white rounded-lg"
-//         >
-//           Retry
-//         </button>
-//       }
-//     />
-//   );
-// }
-
-  // if (error) return <div className="text-center py-8 text-red-500">{error}</div>;
   return (
   <div className="p-8 bg-gradient-to-br from-slate-100 to-slate-200 min-h-screen">
 
